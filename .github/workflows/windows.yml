@@ -1,0 +1,29 @@
+name: Windows builds
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - run: npm run package -- arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hamam-Windows
+          path: |
+            dist/Hamam-win-*.zip
+            dist/Hamam-win-*.sha256
+            install.ps1
+            INSTALL.md
+          if-no-files-found: error

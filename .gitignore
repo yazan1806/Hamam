@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+*.bak
+*.zip
+settings.json
+.env*
+.DS_Store
+Thumbs.db

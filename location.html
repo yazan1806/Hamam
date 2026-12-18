@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<title>Hamam · Weather</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:27px 30px;background:#171931;color:#fff4dc;font:15px/1.45 "Segoe UI",sans-serif}
+h1{font-size:25px;margin:6px 0}p{color:#c6cae3;margin:10px 0 18px}
+button,input{font:inherit;padding:10px 13px;border:0;border-radius:7px;background:#313653;color:white}
+button{cursor:pointer}button:hover,button:focus{background:#494f76}button:disabled{opacity:.6}
+#detect{background:#ffbf78;color:#291834;font-weight:600}input{flex:1;min-width:0}form,footer{display:flex;gap:8px;margin:14px 0}
+#results button{display:block;width:100%;margin-bottom:5px;text-align:left}#msg{color:#ffd39e}small{color:#a6aecf}
+</style>
+<small>HAMAM &nbsp; / &nbsp; SKY &amp; WEATHER</small>
+<h1>Where should the sun rise?</h1>
+<p>Use Windows location or pick a city. Hamam saves rounded coordinates on this PC and sends them to Open-Meteo for weather and daylight. City searches also go to Open-Meteo.</p>
+<button id="detect">Use Windows location</button>
+<form><input aria-label="City" placeholder="Enter a city" required minlength="2" maxlength="100"><button>Search</button></form>
+<div role="status" id="msg"></div><div id="results"></div>
+<footer><button id="offline">Use offline sky</button></footer>
+<small>Weather by Open-Meteo · City data by GeoNames</small>
+<script src="location-ui.js"></script></html>

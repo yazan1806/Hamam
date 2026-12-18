@@ -1,0 +1,22 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
+const {execFileSync}=require("node:child_process");
+const crypto=require("node:crypto");
+async function build(){
+ const {packager}=await import("@electron/packager");
+ const arch=process.argv[2]||"x64";
+ if(!["x64","arm64"].includes(arch))throw Error("Choose x64 or arm64");
+ const stage=fs.mkdtempSync(path.join(os.tmpdir(),"hamam-build-"));
+ const out=path.resolve("dist");
+ try{
+  for(const name of ["boot.js","desktop.js","displays.js","environment.js","flock.js","index.html","life.js","location.html","location.js","location-preload.js","location-ui.js","main.js","music.js","neighbourhood.js","package.json","pigeon.ico","power.js","preload.js","scene.js","world.js"])
+   fs.copyFileSync(name,path.join(stage,name));
+  const [folder]=await packager({dir:stage,out,arch,platform:"win32",name:"HamamWallpaper",icon:path.resolve("pigeon.ico"),overwrite:true,prune:false,asar:true,electronVersion:require("electron/package.json").version});
+  const archive=path.join(out,"Hamam-win-"+arch+".zip");
+  execFileSync("tar.exe",["-a","-cf",archive,"-C",folder,"."]);
+  const hash=crypto.createHash("sha256").update(fs.readFileSync(archive)).digest("hex");
+  fs.writeFileSync(archive+".sha256",hash+"  "+path.basename(archive)+"\n");
+  console.log(archive,hash);
+ } finally {fs.rmSync(stage,{recursive:true,force:true});}
+}
+build().catch(e=>{console.error(e);process.exitCode=1});
