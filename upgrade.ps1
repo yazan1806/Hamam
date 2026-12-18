@@ -20,8 +20,8 @@
     $arch=switch($reader.ReadUInt16()){34404{'x64'};43620{'arm64'};default{throw 'Unsupported CPU'}}
   }finally{$reader.Dispose()}
   Write-Output 'Updating Hamam in place. Disable future automatic updates under Updates in the tray.'
-  $url='https://github.com/yazan1806/Hamam/releases/download/v2.1.0'
-  $hashes=@{x64='507C7EB7AA9DEC57CE5BE5A5843C9CD0602B55149E9D7B141DF9318CA492C167';arm64='9942C0D0397186B07073842A2C12434E2DA3FB50E2420E22A333EB895AA60882'}
+  $url='https://github.com/yazan1806/Hamam/releases/download/v2.2.0'
+  $hashes=@{x64='FC7079CCD52E459EA12E9353AE034B11BBE781C33BE34E42DAFD21C02C8F79CE';arm64='809D88A5789DBF128326033AD5F0E062C0BD854813AFEFFF5F36C62BB5F170F2'}
   $dir=Join-Path $root ("Hamam-update-"+[guid]::NewGuid())
   $null=New-Item -ItemType Directory -Path $dir
   $helper=Join-Path $dir 'apply-update.ps1'
@@ -29,7 +29,7 @@
   if($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $helper).Hash -ne '676FEA9573B51BC77930D76E798EF3DBB024B162FD3BD040D9B5E65258DECF23'){throw 'Update helper verification failed'}
   curl.exe -fL "$url/Hamam-win-$arch.zip" -o "$dir\package.zip"
   if($LASTEXITCODE -ne 0){throw 'Update download failed'}
-  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $helper -Version 2.1.0 -Architecture $arch -Digest $hashes[$arch]
+  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $helper -Version 2.2.0 -Architecture $arch -Digest $hashes[$arch]
   if($LASTEXITCODE){throw 'Update did not finish. Check the message above.'}
-  Write-Output 'Updated to Hamam 2.1.0. Future updates are automatic.'
+  Write-Output 'Updated to Hamam 2.2.0. Future updates are automatic.'
 }

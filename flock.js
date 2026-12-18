@@ -212,6 +212,7 @@ function syncFolders(o) {
   }
 }
 function setup(o) {
+  pondScene=null;
   cfg = o;
   if (!innerWidth || !innerHeight) return;
   if (!sprites.length) cache();
@@ -940,6 +941,14 @@ function sample(m) {
   });
   draw(1);
 }
+let pondScene,remoteBeat;
+const pondCanvas=document.querySelector("#pond");
+function pondBeat(){
+ if(demo)return (now-demoStart)*2;
+ if(cfg.music&&audible)return clockBeat;
+ if(remoteBeat&&now-remoteBeat.time<5)return remoteBeat.value+(now-remoteBeat.time)/remoteBeat.period;
+ return null;
+}
 function tick() {
   if (paused) return;
   let time = performance.now() / 1000,
@@ -947,6 +956,14 @@ function tick() {
   last = time;
   now += dt;
   listenFrame(now);
+  if(cfg.wallpaper==="Koi"){
+    if(!pondScene)pondScene=createPond(pondCanvas,spanW,spanH,W,skyTop,H);
+    pondCanvas.hidden=false;
+    pondScene.frame(now,dt,cfg.fishCount,cfg.puffer,pondBeat());
+    frames++;
+    timer=setTimeout(tick,cfg.save?80:40);
+    return;
+  }
   update(dt);
   draw(now);
   let flying = !!cat && !cat.waiting && cat.state !== "sit";
@@ -982,6 +999,10 @@ if (window.hamam) {
       )
         setup(v);
       cfg = v;
+      if(v.wallpaper!=="Koi"){
+        if(pondCanvas)pondCanvas.hidden=true;
+        pondScene=null;remoteBeat=null;
+      }
       syncFolders(v);
       recolor(v);
       if (v.demo && !demo) {
@@ -995,6 +1016,10 @@ if (window.hamam) {
       capture(v.music && !paused);
       clearTimeout(timer);
       if (!paused && W) tick();
+    } else if(cfg?.wallpaper==="Koi"){
+      if(type==="mouse")pondScene?.mouse(v.x*W/(cfg.layout?.px??innerWidth),skyTop+v.y*H/(cfg.layout?.py??innerHeight),now);
+      if(type==="seeds")pondScene?.feed(now);
+      if(type==="pondBeat")remoteBeat=v?{...v,time:now}:null;
     } else if (type === "mouse") {
       let x = (v.x * W) / (cfg.layout?.px ?? innerWidth),
         y = (v.y * H) / (cfg.layout?.py ?? innerHeight);
@@ -1044,7 +1069,7 @@ if (window.hamam) {
     } else action(type);
   });
   setInterval(() => {
-    if (!paused) hamam.ping(frames, statusText, dance ? moves[move] : "");
+    if (!paused) hamam.ping(frames, statusText, cfg?.wallpaper==="Koi"?"":dance ? moves[move] : "",cfg?.music&&audible?{value:clockBeat,period}:null);
   }, 3000);
   window.addEventListener("resize", () => {
     if (cfg && innerWidth && innerHeight) {

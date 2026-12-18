@@ -15,6 +15,16 @@ irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 Uncheck **Start at login** in the pigeon tray menu to disable automatic startup. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.1/INSTALL.md) for removal and troubleshooting.
 
 
+## Koi pond
+
+Right-click the pigeon in the Windows tray and select **Wallpaper → Koi**. Choose **Wallpaper → Rooftops** to bring back your pigeons and cat. Hamam remembers the selection.
+
+Move the pointer quickly over the fish to scatter them, or stop to make ripples. Use the tray to feed them, pick 6, 10, 16 or 24 fish, toggle the pufferfish, or try **Demo dance**. **Dance to music** uses the same optional system audio setting as the pigeons.
+
+**Displays → Automatic panorama** connects a compatible taller portrait display on the right to the main landscape display. Other layouts get independent ponds. **Separate scenes** and **Primary only** also work.
+
+**Play Tide Chase** opens a separate arcade window. Click to start, steer with the mouse, eat smaller fish and avoid larger ones. Press **M** for music or **Esc** to exit. Resizing resets the round. The best score stays on this PC.
+
 ## Upgrade an existing copy
 
 For **2.0.0 and 2.0.1**, quit Hamam from the tray and run this one-time command. Review [upgrade.ps1](upgrade.ps1) before running it.
@@ -23,7 +33,7 @@ For **2.0.0 and 2.0.1**, quit Hamam from the tray and run this one-time command.
 irm https://raw.githubusercontent.com/yazan1806/Hamam/main/upgrade.ps1 | iex
 ```
 
-This updates the existing installation to 2.1.0, preserves preferences and the login entry, and reopens the wallpaper. It does not install a second copy. If you have disabled Start at login, open Hamam manually to receive updates.
+This updates the existing installation to 2.2.0, preserves preferences and the login entry, and reopens the wallpaper. It does not install a second copy. If you have disabled Start at login, open Hamam manually to receive updates.
 
 For **2.1.0 and later**, the installed app automatically checks GitHub about a minute after opening and every six hours while running. Finish the weather setup first. It downloads the package matching the installed architecture, verifies the signed manifest and file hash, then briefly restarts. A failed transfer leaves your app running. The updater attempts to restore the previous folder if the new process fails to launch or exits within seven seconds.
 

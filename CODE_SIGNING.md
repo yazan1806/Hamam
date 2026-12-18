@@ -1,6 +1,6 @@
 # Code signing policy
 
-**Status** · Hamam 2.1.0 has no Windows Authenticode signature. We have applied to the [SignPath Foundation](https://signpath.org/). No approval or endorsement is implied. SHA-256 checks detect differences from the published files. They do not authenticate the publisher.
+**Status** · Hamam 2.2.0 has no Windows Authenticode signature. We have applied to the [SignPath Foundation](https://signpath.org/). No approval or endorsement is implied. SHA-256 checks detect differences from the published files. They do not authenticate the publisher.
 
 ## Update verification
 

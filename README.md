@@ -10,6 +10,16 @@ irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 
 This runs the [installer script](get.ps1) from this repository. Only run it if you trust the source. It verifies the launcher and package, then installs and opens Hamam without administrator access. The app is unsigned.
 
+## Koi pond
+
+Right-click the pigeon in the Windows tray and select **Wallpaper → Koi**. Choose **Wallpaper → Rooftops** to bring back your pigeons and cat. Hamam remembers the selection.
+
+Move the pointer quickly over the fish to scatter them, or stop to make ripples. Use the tray to feed them, pick 6, 10, 16 or 24 fish, toggle the pufferfish, or try **Demo dance**. **Dance to music** uses the same optional system audio setting as the pigeons.
+
+**Displays → Automatic panorama** connects a compatible taller portrait display on the right to the main landscape display. Other layouts get independent ponds. **Separate scenes** and **Primary only** also work.
+
+**Play Tide Chase** opens a separate arcade window. Click to start, steer with the mouse, eat smaller fish and avoid larger ones. Press **M** for music or **Esc** to exit. Resizing resets the round. The best score stays on this PC.
+
 ## Already installed?
 
 **2.0.0 or 2.0.1** · Choose **Quit** from the pigeon tray icon, then run this once in PowerShell. The [upgrade script](upgrade.ps1) updates your existing copy in place and preserves settings and your startup choice. These older versions cannot check for updates themselves.

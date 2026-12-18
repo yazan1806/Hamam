@@ -25,3 +25,5 @@ Choose **Use offline sky** on first launch to skip all weather requests. You can
 Hamam uses display geometry and pointer positions for animation. Optional folder perches read desktop folder names and icon positions locally, including Rustyfiles layout data where available. Optional music sync analyzes system playback locally. Electron requests desktop capture for loopback audio and stops the video tracks immediately. Hamam does not upload desktop images, audio, folder names or pointer positions.
 
 Settings and diagnostic logs are stored in the application data directory above. Logs can contain display geometry, performance metrics and errors. Review any files before sharing them with support.
+
+Tide Chase saves its best score locally on this computer.

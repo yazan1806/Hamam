@@ -28,6 +28,7 @@ module.exports = function start(version, started) {
     } catch {}
   }
   let settings = {
+    wallpaper:"Rooftops", fishCount:10, puffer:true,
     autoUpdate: true,
     count: 16,
     music: false,
@@ -242,10 +243,25 @@ module.exports = function start(version, started) {
     };
   }
   const updates = require("./updater").controller(app,settings,saveSettings,menu,()=>sleep || !!picker,log);
+  let game;
+  function playPond(){
+    if(game){game.focus();return;}
+    game=new BrowserWindow({title:"Koi · Tide Chase",width:1080,height:720,minWidth:540,minHeight:400,backgroundColor:"#149eac",webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}});
+    game.on("closed",()=>{game=null});
+    game.loadFile("pond-game.html");
+  }
   function menu() {
-    tray.setToolTip("Hamam · " + status + " · " + (formation || settings.roof));
+    const koi=settings.wallpaper==="Koi";
+    tray.setToolTip("Hamam · " + status + " · " + (koi?"Koi":formation || settings.roof));
     tray.setContextMenu(
       Menu.buildFromTemplate([
+        options("Wallpaper","wallpaper",["Rooftops","Koi"]),
+        ...(koi?[
+          {label:"Feed the fish",click:()=>send("seeds")},
+          options("How many fish","fishCount",[6,10,16,24]),
+          {label:"Pufferfish",type:"checkbox",checked:settings.puffer,click:()=>set("puffer",!settings.puffer)},
+          {label:"Play Tide Chase",click:playPond}
+        ]:[]),
         {
           label: "Music · " + status,
           enabled: status === "no permission",
@@ -255,19 +271,19 @@ module.exports = function start(version, started) {
             ),
         },
         {
-          label: "Dance on tower hover",
+          visible:!koi, label: "Dance on tower hover",
           type: "checkbox",
           checked: settings.tower,
           click: () => set("tower", !settings.tower),
         },
         {
-          label: settings.tower ? "Sync dances to music" : "Fly to my music",
+          label: koi ? "Dance to music" : settings.tower ? "Sync dances to music" : "Fly to my music",
           type: "checkbox",
           checked: settings.music,
           click: () => set("music", !settings.music),
         },
         {
-          label: "Demo flight" + (formation ? " · " + formation : ""),
+          label: koi ? "Demo dance" : "Demo flight" + (formation ? " · " + formation : ""),
           type: "checkbox",
           checked: demo,
           click: () => {
@@ -285,7 +301,7 @@ module.exports = function start(version, started) {
               click:()=>{settings.panorama=true;set("displays",key);mount();}
             })),
         },
-        {
+        ...(koi?[]:[{
           label: "Sky and weather",
           submenu: [
             {label: "Location · "+(settings.location?.label || "Choose city"),click:chooseLocation},
@@ -379,6 +395,7 @@ module.exports = function start(version, started) {
         },
         { label: "Send cat across", click: () => send("cat") },
         options("How many pigeons", "count", [8, 16, 24, 32]),
+        ]),
         options("Battery saver", "battery", ["On battery", "Always", "Never"]),
         loginMenu(app, menu),
         ...(updates ? [updates()] : []),
@@ -497,10 +514,11 @@ module.exports = function start(version, started) {
     for(const entry of others.values())if(entry.ready && entry.win.webContents!==e.sender)
       deliver(entry.win,entry.surface,"flight");
   });
-  ipcMain.on("ping", (e, n, s, f) => {
+  ipcMain.on("ping", (e, n, s, f, beat) => {
     const entry=others.get(e.sender);
     if(entry){entry.lastPing=Date.now();return;}
     if (e.sender !== wc) return;
+    if(settings.wallpaper==="Koi")for(const entry of others.values())if(entry.ready)deliver(entry.win,entry.surface,"pondBeat",beat);
     if (n > 0 && n !== frames) {
       lastPing = Date.now();
       frames = n;
