@@ -55,6 +55,10 @@ Optional folder perches use up to four alphabetically selected desktop directori
 - Audio sync and folder perches default to off. Optional music analysis uses Windows loopback locally on the primary scene. Video tracks are stopped immediately. No audio, desktop images or file names are uploaded.
 - No account is needed. The public build loads bundled code only. It never imports updates from the desktop.
 
+## License
+
+Hamam’s original source code and artwork are available under the [MIT License](LICENSE). Third-party software retains its own licenses.
+
 ## Development
 
 Use Windows and Node.js 24. Run `npm ci`, then `npm start` for the live wallpaper or `npm test` for layout, hidden-window rendering, folder movement and flight regression tests. Run `npx electron preview.cjs` to regenerate the artwork above. The app runs behind Explorer using a Windows shell integration that can vary by Windows build. Test on hardware before publishing.
@@ -63,7 +67,7 @@ The desktop host is in desktop.js. displays.js plans physical surfaces, main.js 
 
 ### Release checklist
 
-1. Review the project license and third-party notices before publishing. No license for the original artwork or code is implied by these instructions.
+1. Review the project license and third-party notices before publishing.
 2. Run `npm test`, `npm run package` and `npm run package -- arm64` or use the Windows workflow. The workflow produces a downloadable build artifact without publishing anything.
 3. Smoke-test on x64 and Arm hardware, including hot-plug, sleep, location denial and uninstallation. These packages are unsigned.
 4. Attach install.ps1, INSTALL.md, both Hamam-win-*.zip archives and their matching .sha256 files to the same GitHub release. Keep binaries out of the source tree.

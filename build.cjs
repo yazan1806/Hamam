@@ -14,6 +14,7 @@ async function build(){
   const [folder]=await packager({dir:stage,out,arch,platform:"win32",name:"HamamWallpaper",win32metadata:{ProductName:"Hamam",FileDescription:"Hamam live wallpaper"},icon:path.resolve("pigeon.ico"),overwrite:true,prune:false,asar:true,electronVersion:require("electron/package.json").version});
   for(const name of ["PRIVACY.md","CODE_SIGNING.md"])
     fs.copyFileSync(name,path.join(folder,name));
+  fs.copyFileSync("LICENSE",path.join(folder,"LICENSE-Hamam.txt"));
   const archive=path.join(out,"Hamam-win-"+arch+".zip");
   execFileSync("tar.exe",["-a","-cf",archive,"-C",folder,"."]);
   const hash=crypto.createHash("sha256").update(fs.readFileSync(archive)).digest("hex");
