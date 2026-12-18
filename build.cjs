@@ -11,7 +11,9 @@ async function build(){
  try{
   for(const name of ["boot.js","desktop.js","displays.js","environment.js","flock.js","index.html","life.js","location.html","location.js","location-preload.js","location-ui.js","main.js","music.js","neighbourhood.js","package.json","pigeon.ico","power.js","preload.js","scene.js","world.js"])
    fs.copyFileSync(name,path.join(stage,name));
-  const [folder]=await packager({dir:stage,out,arch,platform:"win32",name:"HamamWallpaper",icon:path.resolve("pigeon.ico"),overwrite:true,prune:false,asar:true,electronVersion:require("electron/package.json").version});
+  const [folder]=await packager({dir:stage,out,arch,platform:"win32",name:"HamamWallpaper",win32metadata:{ProductName:"Hamam",FileDescription:"Hamam live wallpaper"},icon:path.resolve("pigeon.ico"),overwrite:true,prune:false,asar:true,electronVersion:require("electron/package.json").version});
+  for(const name of ["PRIVACY.md","CODE_SIGNING.md"])
+    fs.copyFileSync(name,path.join(folder,name));
   const archive=path.join(out,"Hamam-win-"+arch+".zip");
   execFileSync("tar.exe",["-a","-cf",archive,"-C",folder,"."]);
   const hash=crypto.createHash("sha256").update(fs.readFileSync(archive)).digest("hex");

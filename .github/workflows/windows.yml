@@ -18,6 +18,16 @@ jobs:
       - run: npm test
       - run: npm run package
       - run: npm run package -- arm64
+      - name: Check release metadata for signing
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          foreach ($arch in 'x64','arm64') {
+            $info = (Get-Item "dist/HamamWallpaper-win32-$arch/HamamWallpaper.exe").VersionInfo
+            if ($info.ProductName -ne 'Hamam' -or $info.ProductVersion -ne $version) {
+              throw "Unexpected product name or version for $arch"
+            }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: Hamam-Windows
@@ -26,4 +36,6 @@ jobs:
             dist/Hamam-win-*.sha256
             install.ps1
             INSTALL.md
+            PRIVACY.md
+            CODE_SIGNING.md
           if-no-files-found: error

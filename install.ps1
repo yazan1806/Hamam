@@ -43,6 +43,9 @@ if($Uninstall){
   Write-Output 'Uninstalled. Your preferences were kept.'
   return
 }
+Write-Output "Hamam installs to $target and adds a Start menu shortcut. Start at login is optional."
+Write-Output 'Choose Use offline sky to skip weather requests. City search and weather use Open-Meteo.'
+Write-Output 'Privacy policy https://github.com/yazan1806/Hamam/blob/main/PRIVACY.md'
 $archive=Join-Path $PSScriptRoot "Hamam-win-$Architecture.zip"
 if(!(Test-Path -LiteralPath $archive)){$archive=Join-Path $PSScriptRoot "dist\Hamam-win-$Architecture.zip"}
 $expected=((Get-Content -LiteralPath "$archive.sha256" -Raw).Trim() -split '\s+')[0]

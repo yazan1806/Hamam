@@ -8,13 +8,13 @@ irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 
 This runs the [installer script](get.ps1) from this repository. Only run it if you trust the source. It verifies the launcher and package, then installs and opens Hamam without administrator access. The app is unsigned.
 
-[Manual installation](INSTALL.md) · [Download the release](https://github.com/yazan1806/Hamam/releases/latest)
+[Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md) · [Manual installation](INSTALL.md) · [Download the release](https://github.com/yazan1806/Hamam/releases/latest)
 
 A pixel-art live wallpaper for Windows. Hover over the pigeon tower to send a flock across the sky, chase the rooftop cat with your pointer, or wave at a neighbour on the terraces.
 
 ![A flock roosting above the Nile at sunset](preview.png)
 
-Open the pigeon icon near the clock to enable **Start at login**. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.0/INSTALL.md) for removal and troubleshooting.
+**Start at login is off by default.** To reopen Hamam after a restart, open the pigeon icon near the clock and enable **Start at login** once. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.0/INSTALL.md) for removal and troubleshooting.
 
 
 ## Quick start from a checkout

@@ -2,6 +2,8 @@
 
 Use a normal PowerShell terminal. Hamam runs under your Windows account and does not need administrator rights. You need a 64-bit Windows 10 or 11 PC with Explorer as the desktop shell. Check **Settings → System → About → System type**. Use **x64** for Intel and AMD, or **arm64** for Windows on Arm.
 
+Read the [privacy policy](PRIVACY.md) and [code signing policy](CODE_SIGNING.md). The app opens after installation. Automatic startup on later sign-ins is off until you enable **Start at login** in the tray.
+
 ## Install from PowerShell
 
 Paste this block into PowerShell on 64-bit Windows 10 or 11. It selects Intel/AMD or Arm, downloads the v2.0.0 kit and verifies its SHA-256 before installing for your Windows account. No administrator access, Node.js or GitHub CLI required. The installer is unsigned. [Review the installer](https://github.com/yazan1806/Hamam/blob/v2.0.0/install.ps1) before running it.

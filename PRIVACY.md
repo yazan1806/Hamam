@@ -1,0 +1,23 @@
+# Hamam privacy policy
+
+Hamam has no account requirement, advertising or application analytics. You can use the wallpaper without enabling location, weather, microphone access, audio analysis or folder perches.
+
+## Installation and removal
+
+The online installation command downloads scripts and packages from GitHub. GitHub receives ordinary network request details, including your IP address. See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+The installer adds the app under `%LOCALAPPDATA%\Programs\HamamWallpaper` and creates a Start menu shortcut. It opens the app unless you choose `-NoStart`. Start at login is optional and can be changed through the tray. See [removal instructions](INSTALL.md#update-or-remove). Uninstalling keeps local preferences and caches. To erase them, close Hamam and remove `%APPDATA%\Hamam Wallpaper` after uninstalling.
+
+## Weather is optional
+
+Choose **Use offline sky** on first launch to skip all weather requests. You can switch back under **Sky and weather → Location**. Choosing offline removes the saved location from the active settings.
+
+- **Use Windows location** requests a fix from Windows only when selected. The operating system may use its own location services. See the [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement).
+- **Search** sends the city text you submit to Open-Meteo. Selecting a result saves its label and coordinates rounded to two decimal places. A Windows fix is rounded the same way before storage or transmission.
+- Hamam sends the rounded coordinates to Open-Meteo to retrieve weather, time zone and daylight data, normally every 15 minutes while active with live weather or the local daylight clock. The provider receives your IP address. See [Open-Meteo’s privacy information](https://open-meteo.com/en/terms). City results use GeoNames data.
+
+## Local processing
+
+Hamam uses display geometry and pointer positions for animation. Optional folder perches read desktop folder names and icon positions locally, including Rustyfiles layout data where available. Optional music sync analyzes system playback locally. Electron requests desktop capture for loopback audio and stops the video tracks immediately. Hamam does not upload desktop images, audio, folder names or pointer positions.
+
+Settings and diagnostic logs are stored in the application data directory above. Logs can contain display geometry, performance metrics and errors. Review any files before sharing them with support.
