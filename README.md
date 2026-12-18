@@ -1,25 +1,18 @@
 # Hamam
 
+**Install in PowerShell** · Windows 10/11 · x64 and ARM64
+
+```powershell
+irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
+```
+
+This runs the [installer script](get.ps1) from this repository. Only run it if you trust the source. It verifies the launcher and package, then installs and opens Hamam without administrator access. The app is unsigned.
+
+[Manual installation](INSTALL.md) · [Download the release](https://github.com/yazan1806/Hamam/releases/latest)
+
 A pixel-art live wallpaper for Windows. Hover over the pigeon tower to send a flock across the sky, chase the rooftop cat with your pointer, or wave at a neighbour on the terraces.
 
 ![A flock roosting above the Nile at sunset](preview.png)
-
-**[Installation and terminal commands](INSTALL.md)** · Windows 10/11 · x64 and ARM64
-
-## Install from PowerShell
-
-Paste this block into PowerShell on 64-bit Windows 10 or 11. It selects Intel/AMD or Arm, downloads the v2.0.0 kit and verifies its SHA-256 before installing for your Windows account. No administrator access, Node.js or GitHub CLI required. The installer is unsigned. [Review the installer](https://github.com/yazan1806/Hamam/blob/v2.0.0/install.ps1) before running it.
-
-```powershell
-$arch = if ("$env:PROCESSOR_ARCHITECTURE $env:PROCESSOR_ARCHITEW6432" -match 'ARM64') { 'arm64' } else { 'x64' }
-$dir = Join-Path $env:TEMP ("Hamam-" + [guid]::NewGuid())
-curl.exe -fL "https://github.com/yazan1806/Hamam/releases/download/v2.0.0/Hamam-Setup-$arch.zip" -o "$dir.zip"
-if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
-$sha = @{ x64='9132D8AE32CB2022E01314132BCF9267ABCCDC0EB27702A4AF7F2C1605AF64EB'; arm64='7A74378AC3293CE7B6019EB4178A498F67CEC192D96606838E7FF3090845EB08' }
-if ((Get-FileHash "$dir.zip").Hash -ne $sha[$arch]) { throw 'Checksum mismatch' }
-Expand-Archive -LiteralPath "$dir.zip" -DestinationPath $dir
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$dir\install.ps1" -Architecture $arch
-```
 
 Open the pigeon icon near the clock to enable **Start at login**. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.0/INSTALL.md) for removal and troubleshooting.
 
