@@ -15,7 +15,8 @@ const path = require("path"),
   fs = require("fs"),
   attach = require("./desktop");
 module.exports = function start(version, started) {
-  app.setAppUserModelId("com.hamam.wallpaper");
+  const {id,loginMenu}=require("./login");
+  app.setAppUserModelId(id);
   Menu.setApplicationMenu(null);
   const file = (name) => path.join(app.getPath("userData"), name);
   function log(msg) {
@@ -377,16 +378,7 @@ module.exports = function start(version, started) {
         { label: "Send cat across", click: () => send("cat") },
         options("How many pigeons", "count", [8, 16, 24, 32]),
         options("Battery saver", "battery", ["On battery", "Always", "Never"]),
-        {
-          label: "Start at login",
-          enabled: app.isPackaged,
-          type: "checkbox",
-          checked: app.getLoginItemSettings().openAtLogin,
-          click: (item) => {
-            app.setLoginItemSettings({ openAtLogin: item.checked });
-            menu();
-          },
-        },
+        loginMenu(app, menu),
         { type: "separator" },
         { label: "Hamam " + version + " · " + method, enabled: false },
         { label: "Quit", click: () => app.quit() },

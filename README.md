@@ -2,6 +2,8 @@
 
 **Install in PowerShell** · Windows 10/11 · x64 and ARM64
 
+New installs start automatically when you sign in. To turn this off, uncheck **Start at login** in the pigeon tray menu. Updates keep your current setting.
+
 ```powershell
 irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 ```
@@ -14,7 +16,7 @@ A pixel-art live wallpaper for Windows. Hover over the pigeon tower to send a fl
 
 ![A flock roosting above the Nile at sunset](preview.png)
 
-**Start at login is off by default.** To reopen Hamam after a restart, open the pigeon icon near the clock and enable **Start at login** once. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.0/INSTALL.md) for removal and troubleshooting.
+Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.1/INSTALL.md) for removal and troubleshooting.
 
 
 ## Quick start from a checkout

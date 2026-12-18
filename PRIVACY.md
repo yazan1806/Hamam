@@ -6,7 +6,7 @@ Hamam has no account requirement, advertising or application analytics. You can 
 
 The online installation command downloads scripts and packages from GitHub. GitHub receives ordinary network request details, including your IP address. See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-The installer adds the app under `%LOCALAPPDATA%\Programs\HamamWallpaper` and creates a Start menu shortcut. It opens the app unless you choose `-NoStart`. Start at login is optional and can be changed through the tray. See [removal instructions](INSTALL.md#update-or-remove). Uninstalling keeps local preferences and caches. To erase them, close Hamam and remove `%APPDATA%\Hamam Wallpaper` after uninstalling.
+The installer adds the app under `%LOCALAPPDATA%\Programs\HamamWallpaper` and creates a Start menu shortcut. It opens the app unless you choose `-NoStart`. On fresh installations the installer registers Hamam in the current user’s Windows Run key unless you specify `-NoStartup`. The tray menu can disable or restore this entry. Updates leave it unchanged and uninstall removes it. See [removal instructions](INSTALL.md#update-or-remove). Uninstalling keeps local preferences and caches. To erase them, close Hamam and remove `%APPDATA%\Hamam Wallpaper` after uninstalling.
 
 ## Weather is optional
 

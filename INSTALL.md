@@ -2,24 +2,17 @@
 
 Use a normal PowerShell terminal. Hamam runs under your Windows account and does not need administrator rights. You need a 64-bit Windows 10 or 11 PC with Explorer as the desktop shell. Check **Settings → System → About → System type**. Use **x64** for Intel and AMD, or **arm64** for Windows on Arm.
 
-Read the [privacy policy](PRIVACY.md) and [code signing policy](CODE_SIGNING.md). The app opens after installation. Automatic startup on later sign-ins is off until you enable **Start at login** in the tray.
+Read the [privacy policy](PRIVACY.md) and [code signing policy](CODE_SIGNING.md). The app opens after installation. New installs start at Windows sign-in for the current user. Updates preserve your existing setting, including the previous default of off in 2.0.0.
 
 ## Install from PowerShell
 
-Paste this block into PowerShell on 64-bit Windows 10 or 11. It selects Intel/AMD or Arm, downloads the v2.0.0 kit and verifies its SHA-256 before installing for your Windows account. No administrator access, Node.js or GitHub CLI required. The installer is unsigned. [Review the installer](https://github.com/yazan1806/Hamam/blob/v2.0.0/install.ps1) before running it.
+For the latest release, review the [launcher](https://github.com/yazan1806/Hamam/blob/main/get.ps1) and run this command if you trust the repository. The installer is unsigned.
 
 ```powershell
-$arch = if ("$env:PROCESSOR_ARCHITECTURE $env:PROCESSOR_ARCHITEW6432" -match 'ARM64') { 'arm64' } else { 'x64' }
-$dir = Join-Path $env:TEMP ("Hamam-" + [guid]::NewGuid())
-curl.exe -fL "https://github.com/yazan1806/Hamam/releases/download/v2.0.0/Hamam-Setup-$arch.zip" -o "$dir.zip"
-if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
-$sha = @{ x64='9132D8AE32CB2022E01314132BCF9267ABCCDC0EB27702A4AF7F2C1605AF64EB'; arm64='7A74378AC3293CE7B6019EB4178A498F67CEC192D96606838E7FF3090845EB08' }
-if ((Get-FileHash "$dir.zip").Hash -ne $sha[$arch]) { throw 'Checksum mismatch' }
-Expand-Archive -LiteralPath "$dir.zip" -DestinationPath $dir
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$dir\install.ps1" -Architecture $arch
+irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 ```
 
-Open the pigeon icon near the clock to enable **Start at login**. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.0/INSTALL.md) for removal and troubleshooting.
+Uncheck **Start at login** in the pigeon tray menu to disable automatic startup. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.1/INSTALL.md) for removal and troubleshooting.
 
 
 ## Option 1 · Release files
@@ -46,7 +39,7 @@ On Windows on Arm, run this instead.
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Architecture arm64
 ```
 
-RemoteSigned applies only to this PowerShell process. Add `-NoStart` to install without launching. The Start menu entry is **Hamam Wallpaper**. Files live under `%LOCALAPPDATA%\Programs\HamamWallpaper`.
+RemoteSigned applies only to this PowerShell process. Add `-NoStart` to skip the immediate launch. Add `-NoStartup` on a fresh install to skip sign-in registration. Use both switches to skip both. The Start menu entry is **Hamam Wallpaper**. Files live under `%LOCALAPPDATA%\Programs\HamamWallpaper`.
 
 ### Download through the terminal
 
@@ -80,7 +73,7 @@ For Arm use `npm.cmd run package -- arm64` and add `-Architecture arm64` to the 
 ## First launch
 
 1. Close any other live wallpaper application. Select **Use Windows location** to request a location fix. If detection fails, type a city, select **Search**, then select a result. **Use offline sky** works without a connection.
-2. Open the pigeon icon near the clock. It may be inside the hidden icons menu. Select **Start at login** if desired.
+2. Open the pigeon icon near the clock. It may be inside the hidden icons menu. Toggle **Start at login** to disable or re-enable automatic startup.
 3. Under **Displays**, choose **Automatic panorama**, **Separate scenes** or **Primary only**. Changes to the Windows display layout are detected automatically. Use Windows **Extend** mode for distinct screens.
 4. Hover over the tower to launch the flock. Enable **Rooftop life → Perch on desktop icons** for folder pigeons. Rustyfiles users should enable its live wallpaper setting.
 5. Change city or switch offline under **Sky and weather → Location**. Choosing offline clears the saved coordinates. Fixed light and weather presets also work offline.

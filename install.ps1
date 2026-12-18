@@ -3,6 +3,7 @@
 param(
   [ValidateSet('x64','arm64')][string]$Architecture='x64',
   [switch]$NoStart,
+  [switch]$NoStartup,
   [switch]$Uninstall
 )
 $ErrorActionPreference='Stop'
@@ -28,14 +29,15 @@ $ws=New-Object -ComObject WScript.Shell
 if((Test-Path -LiteralPath $shortcut) -and $ws.CreateShortcut($shortcut).TargetPath -ne $exe){
   throw 'A different shortcut already uses the name Hamam Wallpaper.'
 }
+$key='HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$loginName='com.hamam.wallpaper'
+$loginCommand='"'+$exe+'"'
+$upgrade=Test-Path -LiteralPath $target
 if($Uninstall){
   if(!(Test-Path -LiteralPath $target)){Write-Output 'Hamam Wallpaper is not installed.';return}
-  $key='HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-  foreach($name in (Get-Item -LiteralPath $key).Property){
-    $command=Get-ItemPropertyValue -LiteralPath $key -Name $name
-    if($command -eq $exe -or $command -eq ('"'+$exe+'"')){
-      Remove-ItemProperty -LiteralPath $key -Name $name
-    }
+  $command=(Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue).$loginName
+  if($command -eq $exe -or $command -eq $loginCommand){
+    Remove-ItemProperty -LiteralPath $key -Name $loginName
   }
   if(Test-Path -LiteralPath $shortcut){Remove-Item -LiteralPath $shortcut}
   Assert-HamamDirectory $target
@@ -43,7 +45,16 @@ if($Uninstall){
   Write-Output 'Uninstalled. Your preferences were kept.'
   return
 }
-Write-Output "Hamam installs to $target and adds a Start menu shortcut. Start at login is optional."
+Write-Output "Hamam installs to $target and adds a Start menu shortcut."
+$register = !$upgrade -and !$NoStartup
+if($register){
+  Write-Output 'Hamam will start when you sign in. Uncheck Start at login in the pigeon tray menu to turn it off.'
+  $existing=(Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue).$loginName
+  if($null -ne $existing -and $existing -ne $loginCommand -and $existing -ne $exe){
+    throw 'Another startup command uses this name. Install with -NoStartup to leave it untouched.'
+  }
+} elseif($upgrade){Write-Output 'Keeping your existing Start at login preference.'}
+else {Write-Output 'Skipping login registration.'}
 Write-Output 'Choose Use offline sky to skip weather requests. City search and weather use Open-Meteo.'
 Write-Output 'Privacy policy https://github.com/yazan1806/Hamam/blob/main/PRIVACY.md'
 $archive=Join-Path $PSScriptRoot "Hamam-win-$Architecture.zip"
@@ -74,7 +85,14 @@ try {
     $link.TargetPath=$exe
     $link.WorkingDirectory=$target
     $link.Save()
+    if($register){
+      if(!(Test-Path -LiteralPath $key)){ $null=New-Item -Path $key -Force }
+      $null=New-ItemProperty -LiteralPath $key -Name $loginName -PropertyType String -Value $loginCommand -Force
+    }
   } catch {
+    if(!$upgrade -and (Test-Path -LiteralPath $shortcut) -and $ws.CreateShortcut($shortcut).TargetPath -eq $exe){
+      Remove-Item -LiteralPath $shortcut
+    }
     if((Test-Path -LiteralPath $target) -and !(Test-Path -LiteralPath $stage)){
       Assert-HamamDirectory $target
       Move-Item -LiteralPath $target -Destination $stage
