@@ -1,6 +1,10 @@
 # Code signing policy
 
-**Status** · Hamam 2.0.1 is unsigned. We have applied to the [SignPath Foundation](https://signpath.org/). No approval or endorsement is implied. SHA-256 checks detect differences from the published files. They do not authenticate the publisher.
+**Status** · Hamam 2.1.0 has no Windows Authenticode signature. We have applied to the [SignPath Foundation](https://signpath.org/). No approval or endorsement is implied. SHA-256 checks detect differences from the published files. They do not authenticate the publisher.
+
+## Update verification
+
+Since 2.1.0, installed copies check a project-signed manifest against the bundled P-256 public key. The maintainer signs the release version, application ID, package lengths and SHA-256 hashes for both architectures. Clients accept only newer stable versions from this repository and verify the archive before extraction. A missing or invalid signature stops the update. This mechanism does not confer Windows publisher trust.
 
 ## Who can sign
 

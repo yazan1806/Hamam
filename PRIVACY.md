@@ -8,6 +8,10 @@ The online installation command downloads scripts and packages from GitHub. GitH
 
 The installer adds the app under `%LOCALAPPDATA%\Programs\HamamWallpaper` and creates a Start menu shortcut. It opens the app unless you choose `-NoStart`. On fresh installations the installer registers Hamam in the current user’s Windows Run key unless you specify `-NoStartup`. The tray menu can disable or restore this entry. Updates leave it unchanged and uninstall removes it. See [removal instructions](INSTALL.md#update-or-remove). Uninstalling keeps local preferences and caches. To erase them, close Hamam and remove `%APPDATA%\Hamam Wallpaper` after uninstalling.
 
+## Update checks
+
+Installed copies from 2.1.0 check GitHub for a signed update manifest after startup and every six hours while active. New versions download and restart automatically. GitHub receives ordinary request information such as the IP address and the requested filename, including processor architecture when downloading a package. Hamam sends no account, location or installation identifier as part of this check. Disable **Updates → Automatic updates** in the tray to stop scheduled checks. Choosing an offline sky affects weather only.
+
 ## Weather is optional
 
 Choose **Use offline sky** on first launch to skip all weather requests. You can switch back under **Sky and weather → Location**. Choosing offline removes the saved location from the active settings.

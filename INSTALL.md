@@ -15,6 +15,20 @@ irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 Uncheck **Start at login** in the pigeon tray menu to disable automatic startup. Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.1/INSTALL.md) for removal and troubleshooting.
 
 
+## Upgrade an existing copy
+
+For **2.0.0 and 2.0.1**, quit Hamam from the tray and run this one-time command. Review [upgrade.ps1](upgrade.ps1) before running it.
+
+```powershell
+irm https://raw.githubusercontent.com/yazan1806/Hamam/main/upgrade.ps1 | iex
+```
+
+This updates the existing installation to 2.1.0, preserves preferences and the login entry, and reopens the wallpaper. It does not install a second copy. If you have disabled Start at login, open Hamam manually to receive updates.
+
+For **2.1.0 and later**, the installed app automatically checks GitHub about a minute after opening and every six hours while running. Finish the weather setup first. It downloads the package matching the installed architecture, verifies the signed manifest and file hash, then briefly restarts. A failed transfer leaves your app running. The updater attempts to restore the previous folder if the new process fails to launch or exits within seven seconds.
+
+Use **Updates → Automatic updates** to disable background checks. Use **Updates → Check for updates** to check manually and install an available update immediately. If GitHub is unreachable or verification fails, the tray offers a retry. The private development edition and unpacked portable builds are outside this update channel.
+
 ## Option 1 · Release files
 
 On the GitHub Releases page download these three files from the same release into one folder. For Windows on Arm substitute arm64 for x64.
@@ -80,7 +94,7 @@ For Arm use `npm.cmd run package -- arm64` and add `-Architecture arm64` to the 
 
 ## Update or remove
 
-Quit from the tray first. To update, repeat the installation using a fresh matching release. The installer checks the archive and keeps the previous installation until the new files and shortcut are in place. To uninstall, run this from the folder containing the script.
+For a manual repair or uninstall, quit from the tray first. To repair, repeat the installation with the latest release. The installer checks the archive and keeps the previous installation until the new files and shortcut are in place. To uninstall, run this from the folder containing the script.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Uninstall

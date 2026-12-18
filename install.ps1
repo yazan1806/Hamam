@@ -55,6 +55,7 @@ if($register){
   }
 } elseif($upgrade){Write-Output 'Keeping your existing Start at login preference.'}
 else {Write-Output 'Skipping login registration.'}
+Write-Output 'Hamam checks GitHub for updates automatically. Turn this off in Updates > Automatic updates.'
 Write-Output 'Choose Use offline sky to skip weather requests. City search and weather use Open-Meteo.'
 Write-Output 'Privacy policy https://github.com/yazan1806/Hamam/blob/main/PRIVACY.md'
 $archive=Join-Path $PSScriptRoot "Hamam-win-$Architecture.zip"

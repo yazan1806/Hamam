@@ -28,6 +28,7 @@ module.exports = function start(version, started) {
     } catch {}
   }
   let settings = {
+    autoUpdate: true,
     count: 16,
     music: false,
     light: "Local clock",
@@ -240,6 +241,7 @@ module.exports = function start(version, started) {
       })),
     };
   }
+  const updates = require("./updater").controller(app,settings,saveSettings,menu,()=>sleep || !!picker,log);
   function menu() {
     tray.setToolTip("Hamam · " + status + " · " + (formation || settings.roof));
     tray.setContextMenu(
@@ -379,6 +381,7 @@ module.exports = function start(version, started) {
         options("How many pigeons", "count", [8, 16, 24, 32]),
         options("Battery saver", "battery", ["On battery", "Always", "Never"]),
         loginMenu(app, menu),
+        ...(updates ? [updates()] : []),
         { type: "separator" },
         { label: "Hamam " + version + " · " + method, enabled: false },
         { label: "Quit", click: () => app.quit() },

@@ -1,11 +1,11 @@
 {
   "name": "hamam-wallpaper",
   "productName": "Hamam Wallpaper",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "main": "boot.js",
   "scripts": {
     "start": "electron .",
-    "test": "node test-layout.cjs && electron test-scenes.cjs && electron test-folder-follow.cjs && electron test-flock-return.cjs && electron test-location.cjs",
+    "test": "node test-updater.cjs && node test-layout.cjs && electron test-scenes.cjs && electron test-folder-follow.cjs && electron test-flock-return.cjs && electron test-location.cjs",
     "package": "node build.cjs"
   },
   "devDependencies": {

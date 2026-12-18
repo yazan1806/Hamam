@@ -10,13 +10,23 @@ irm https://raw.githubusercontent.com/yazan1806/Hamam/main/get.ps1 | iex
 
 This runs the [installer script](get.ps1) from this repository. Only run it if you trust the source. It verifies the launcher and package, then installs and opens Hamam without administrator access. The app is unsigned.
 
+## Already installed?
+
+**2.0.0 or 2.0.1** · Choose **Quit** from the pigeon tray icon, then run this once in PowerShell. The [upgrade script](upgrade.ps1) updates your existing copy in place and preserves settings and your startup choice. These older versions cannot check for updates themselves.
+
+```powershell
+irm https://raw.githubusercontent.com/yazan1806/Hamam/main/upgrade.ps1 | iex
+```
+
+**2.1.0 and later** · Automatic updates are on by default. Hamam checks for newer stable releases about a minute after opening and every six hours while running. The app verifies the update, briefly closes and reopens itself. Use **Updates → Automatic updates** to opt out or **Updates → Check for updates** to run a check now.
+
 [Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md) · [Manual installation](INSTALL.md) · [Download the release](https://github.com/yazan1806/Hamam/releases/latest)
 
 A pixel-art live wallpaper for Windows. Hover over the pigeon tower to send a flock across the sky, chase the rooftop cat with your pointer, or wave at a neighbour on the terraces.
 
 ![A flock roosting above the Nile at sunset](preview.png)
 
-Quit Hamam from the tray before updating. See the [installation guide](https://github.com/yazan1806/Hamam/blob/v2.0.1/INSTALL.md) for removal and troubleshooting.
+See the [installation guide](INSTALL.md) for removal and troubleshooting.
 
 
 ## Quick start from a checkout
@@ -72,4 +82,5 @@ The desktop host is in desktop.js. displays.js plans physical surfaces, main.js 
 1. Review the project license and third-party notices before publishing.
 2. Run `npm test`, `npm run package` and `npm run package -- arm64` or use the Windows workflow. The workflow produces a downloadable build artifact without publishing anything.
 3. Smoke-test on x64 and Arm hardware, including hot-plug, sleep, location denial and uninstallation. These packages are unsigned.
-4. Attach install.ps1, INSTALL.md, both Hamam-win-*.zip archives and their matching .sha256 files to the same GitHub release. Keep binaries out of the source tree.
+4. Review the final Windows ZIP files before signing. From PowerShell 7 on the maintainer’s Windows account run `./sign-updates.ps1` with the reviewed packages in dist. Verify the signed manifest using the public key from the previous release. Never regenerate the trust key for routine releases. Loss of the key requires a manual client migration.
+5. Attach dist/updates.json, both Hamam-win-*.zip archives, matching .sha256 files, the installer scripts, guide and setup kits to a draft release. Verify the uploaded files against the manifest before publishing a stable tag named vMAJOR.MINOR.PATCH. Update the installer hash pins for new installs. Never replace existing release assets. Keep published migration scripts and their original target packages available.
