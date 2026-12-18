@@ -27,3 +27,5 @@ Hamam uses display geometry and pointer positions for animation. Optional folder
 Settings and diagnostic logs are stored in the application data directory above. Logs can contain display geometry, performance metrics and errors. Review any files before sharing them with support.
 
 Tide Chase saves its best score locally on this computer.
+
+Living pond saves fish names, traits, feeding history and friendship in local browser storage. The optional dance name stays in local settings. Pointer paths are used in memory for gestures. These details are not sent to a server.

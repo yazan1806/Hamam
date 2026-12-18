@@ -1,9 +1,17 @@
 "use strict";
 // Coordinates are in pond pixels, including the portrait display's upper extension.
-function createPond(canvas, w, h, split = w, top = 0, depth = h) {
+function createPond(
+  canvas,
+  w,
+  h,
+  split = w,
+  top = 0,
+  depth = h,
+  config = null,
+) {
   canvas.width = w;
   canvas.height = h;
-  const g = canvas.getContext("2d"),
+  const g = canvas.getContext("2d", { alpha: false, willReadFrequently: true }),
     { cos, sin, random, round, hypot, PI } = Math,
     T = 2 * PI;
   const rect = (x, y, a, b, color) => {
@@ -103,16 +111,18 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
   function advance(f, speed, dt) {
     f.x += cos(f.angle) * speed * dt;
     f.y += sin(f.angle) * speed * dt;
-    f.spine[0] = [f.x, f.y];
+    f.spine[0][0] = f.x;
+    f.spine[0][1] = f.y;
     for (let j = 1; j < f.spine.length; j++) {
       const [x, y] = f.spine[j - 1],
         [u, v] = f.spine[j],
         b = Math.atan2(v - y, u - x);
-      f.spine[j] = [x + cos(b) * 2 * f.size, y + sin(b) * 2 * f.size];
+      f.spine[j][0] = x + cos(b) * 2 * f.size;
+      f.spine[j][1] = y + sin(b) * 2 * f.size;
     }
   }
   function paint(f, t) {
-    const [base, patch, accent] = coats[f.i % coats.length],
+    const [base, patch, accent] = coats[(f.coat ?? f.i) % coats.length],
       s = f.size;
     for (let j = 17; j >= 0; j -= 2) {
       const [x, y] = f.spine[j];
@@ -158,6 +168,21 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
     rings = [],
     pointer = null;
   const ripple = (x, y, t) => rings.push({ x, y, t });
+  const life = config
+    ? gardenLife({
+        g,
+        w,
+        h,
+        split,
+        top,
+        depth,
+        sections,
+        disk,
+        rect,
+        ripple,
+        config,
+      })
+    : null;
   function feed(t) {
     for (const [x, y, width, height] of sections)
       for (let i = 0; i < 8; i++)
@@ -169,12 +194,24 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
     food = food.slice(-48);
   }
   function mouse(x, y, t) {
+    if (
+      life &&
+      (x < 0 ||
+        x > w ||
+        y < 0 ||
+        y > h ||
+        (x < split && (y < top || y > top + depth)))
+    ) {
+      pointer = null;
+      return;
+    }
+    life?.motion(x, y, t);
     const fast =
       pointer &&
       t - pointer.t < 0.4 &&
       hypot(pointer.x - x, pointer.y - y) > 10;
     pointer = { x, y, t };
-    if (fast)
+    if (fast && !life)
       for (const f of school)
         if (hypot(f.x - x, f.y - y) < 48) {
           f.escape = t + 0.8;
@@ -254,6 +291,7 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
 
   function frame(t, dt, count, puffer, beat) {
     water(t);
+    life?.bottom(t);
     if (pointer && !pointer.still && t - pointer.t > 0.22) {
       pointer.still = true;
       ripple(pointer.x, pointer.y, t);
@@ -284,6 +322,7 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
       const near = food.find(
         (p) => hypot(f.x - p.x, f.y - p.y) < 210 && f.x < split === p.x < split,
       );
+      const intent = life?.steer(f, school, pointer, t, dt, beat);
       if (f.escape > t) {
         target = f.away;
         speed = 90;
@@ -293,9 +332,12 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
         speed = 65;
         turn = 7;
         if (hypot(f.x - near.x, f.y - near.y) < 10) {
+          life?.eat(f);
           food.splice(food.indexOf(near), 1);
           ripple(f.x, f.y, t);
         }
+      } else if (intent) {
+        [target, speed, turn] = intent;
       } else if (beat !== null) {
         const [x, y, a, b] = sections[f.i % sections.length],
           phase =
@@ -303,8 +345,10 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
               Math.ceil(count / sections.length) +
             beat * 0.18;
         const mode = Math.floor(beat / 16) % 3;
-        const u = x + a * (0.5 + 0.32 * cos(phase)),
-          v = y + b * (0.5 + 0.31 * sin(phase * (mode + 1)));
+        const [u, v] = life?.formation(f, count, t, beat) ?? [
+          x + a * (0.5 + 0.32 * cos(phase)),
+          y + b * (0.5 + 0.31 * sin(phase * (mode + 1))),
+        ];
         target = Math.atan2(v - f.y, u - f.x);
         speed = Math.min(hypot(u - f.x, v - f.y) * 3, 90 + 38 * cos(beat * T));
         turn = 5;
@@ -358,6 +402,17 @@ function createPond(canvas, w, h, split = w, top = 0, depth = h) {
       disk(x, y + 3, 1.6, red);
     }
     surface(t);
+    life?.surface(t, pointer, beat, school);
   }
-  return { frame, feed, mouse, water, fish, paint, advance, surface };
+  return {
+    dispose: () => life?.store(),
+    frame,
+    feed,
+    mouse,
+    water,
+    fish,
+    paint,
+    advance,
+    surface,
+  };
 }

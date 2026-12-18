@@ -17,7 +17,17 @@ Uncheck **Start at login** in the pigeon tray menu to disable automatic startup.
 
 ## Koi pond
 
-Right-click the pigeon in the Windows tray and select **Wallpaper → Koi**. Choose **Wallpaper → Rooftops** to bring back your pigeons and cat. Hamam remembers the selection.
+Right-click the pigeon in the Windows tray and select **Wallpaper → Living pond**. Choose **Classic Koi** for the original pond. People already using Koi keep Classic Koi after updating. Choose **Wallpaper → Rooftops** to bring back your pigeons and cat. Hamam remembers the selection.
+
+### Living pond
+
+Draw a circle to lead the fish around it, shake the pointer back and forth to scatter them, or move steadily to guide a school. Rest the pointer near a koi to see its name, temperament and friendship level. Feeding helps fish grow and unlock new coats. Baby koi trail adults. Look for an occasional golden visitor.
+
+Watch for frogs, dragonflies, snails, a turtle and a shy crab. Portrait gardens have a waterfall and bridge. Seasonal petals, live rain and night lights follow the Sky and weather controls and the computer's calendar. For the name formation, choose **Dance name** and use a short word. Try **Demo dance** to see it without audio.
+
+The tray includes controls for wildlife, gestures, garden effects and choreography. **Performance mode** reduces pond resolution and frame rate on either pond. It keeps music detection available. Turn off **Dance to music** separately if you don't use it.
+
+### Classic Koi
 
 Move the pointer quickly over the fish to scatter them, or stop to make ripples. Use the tray to feed them, pick 6, 10, 16 or 24 fish, toggle the pufferfish, or try **Demo dance**. **Dance to music** uses the same optional system audio setting as the pigeons.
 
@@ -33,7 +43,7 @@ For **2.0.0 and 2.0.1**, quit Hamam from the tray and run this one-time command.
 irm https://raw.githubusercontent.com/yazan1806/Hamam/main/upgrade.ps1 | iex
 ```
 
-This updates the existing installation to 2.2.0, preserves preferences and the login entry, and reopens the wallpaper. It does not install a second copy. If you have disabled Start at login, open Hamam manually to receive updates.
+This updates the existing installation to 2.3.0, preserves preferences and the login entry, and reopens the wallpaper. It does not install a second copy. If you have disabled Start at login, open Hamam manually to receive updates.
 
 For **2.1.0 and later**, the installed app automatically checks GitHub about a minute after opening and every six hours while running. Finish the weather setup first. It downloads the package matching the installed architecture, verifies the signed manifest and file hash, then briefly restarts. A failed transfer leaves your app running. The updater attempts to restore the previous folder if the new process fails to launch or exits within seven seconds.
 

@@ -9,7 +9,7 @@ async function build(){
  const stage=fs.mkdtempSync(path.join(os.tmpdir(),"hamam-build-"));
  const out=path.resolve("dist");
  try{
-  for(const name of ["updater.js","apply-update.ps1","update-public.pem","boot.js","desktop.js","displays.js","environment.js","koi.js","pond-game.html","pond-game.js","flock.js","index.html","life.js","location.html","location.js","location-preload.js","location-ui.js","login.js","main.js","music.js","neighbourhood.js","package.json","pigeon.ico","power.js","preload.js","scene.js","world.js"])
+  for(const name of ["updater.js","apply-update.ps1","update-public.pem","boot.js","desktop.js","displays.js","environment.js","garden.js","pond-name.html","pond-name.js","pond-name-preload.js","koi.js","pond-game.html","pond-game.js","flock.js","index.html","life.js","location.html","location.js","location-preload.js","location-ui.js","login.js","main.js","music.js","neighbourhood.js","package.json","pigeon.ico","power.js","preload.js","scene.js","world.js"])
    fs.copyFileSync(name,path.join(stage,name));
   const [folder]=await packager({dir:stage,out,arch,platform:"win32",name:"HamamWallpaper",win32metadata:{ProductName:"Hamam",FileDescription:"Hamam live wallpaper"},icon:path.resolve("pigeon.ico"),overwrite:true,prune:false,asar:true,electronVersion:require("electron/package.json").version});
   for(const name of ["PRIVACY.md","CODE_SIGNING.md"])

@@ -211,10 +211,22 @@ function syncFolders(o) {
       });
   }
 }
+function isPond(o){return o?.wallpaper==="Koi"||o?.wallpaper==="Living pond"}
 function setup(o) {
-  pondScene=null;
+  pondScene?.dispose();pondScene=null;
   cfg = o;
   if (!innerWidth || !innerHeight) return;
+  if(isPond(o)){
+    const layout=o.layout,scale=o.eco?4:3;
+    W=R((layout?.width??innerWidth)/scale);H=R((layout?.height??innerHeight)/scale);
+    const unit=layout?layout.px/W:scale;
+    spanW=layout?R(layout.full/unit):W;skyTop=layout?R(layout.top/unit):0;
+    spanH=layout?R((layout.top+layout.bottom)/unit):H;
+    sky.width=live.width=1;sky.height=live.height=1;
+    sprites.length=0;birds.length=0;c=null;dance=false;
+    return;
+  }
+  if(pondCanvas){pondCanvas.hidden=true;pondCanvas.width=pondCanvas.height=1}
   if (!sprites.length) cache();
   visit = null;
   actEnd = 0;
@@ -956,12 +968,12 @@ function tick() {
   last = time;
   now += dt;
   listenFrame(now);
-  if(cfg.wallpaper==="Koi"){
-    if(!pondScene)pondScene=createPond(pondCanvas,spanW,spanH,W,skyTop,H);
+  if(isPond(cfg)){
+    if(!pondScene)pondScene=createPond(pondCanvas,spanW,spanH,W,skyTop,H,cfg.wallpaper==="Living pond"?()=>cfg:null);
     pondCanvas.hidden=false;
     pondScene.frame(now,dt,cfg.fishCount,cfg.puffer,pondBeat());
     frames++;
-    timer=setTimeout(tick,cfg.save?80:40);
+    timer=setTimeout(tick,cfg.eco?75:cfg.save?80:40);
     return;
   }
   update(dt);
@@ -989,7 +1001,7 @@ if (window.hamam) {
   hamam.on((type, v) => {
     if (type === "config") {
       if (
-        !cfg ||
+        !cfg || cfg.wallpaper!==v.wallpaper||cfg.eco!==v.eco||
         cfg.tower !== v.tower ||
         cfg.count !== v.count ||
         cfg.portrait !== v.portrait ||
@@ -999,24 +1011,24 @@ if (window.hamam) {
       )
         setup(v);
       cfg = v;
-      if(v.wallpaper!=="Koi"){
+      if(!isPond(v)){
         if(pondCanvas)pondCanvas.hidden=true;
         pondScene=null;remoteBeat=null;
-      }
       syncFolders(v);
       recolor(v);
+      }
       if (v.demo && !demo) {
         demoStart = now;
         dance = false;
       }
       if (!v.demo && demo && audible && !v.tower) dance = false;
       demo = v.demo;
-      if (paused && !v.sleep) cache();
+      if (paused && !v.sleep&&!isPond(v)) cache();
       paused = v.sleep;
       capture(v.music && !paused);
       clearTimeout(timer);
       if (!paused && W) tick();
-    } else if(cfg?.wallpaper==="Koi"){
+    } else if(isPond(cfg)){
       if(type==="mouse")pondScene?.mouse(v.x*W/(cfg.layout?.px??innerWidth),skyTop+v.y*H/(cfg.layout?.py??innerHeight),now);
       if(type==="seeds")pondScene?.feed(now);
       if(type==="pondBeat")remoteBeat=v?{...v,time:now}:null;
@@ -1069,7 +1081,7 @@ if (window.hamam) {
     } else action(type);
   });
   setInterval(() => {
-    if (!paused) hamam.ping(frames, statusText, cfg?.wallpaper==="Koi"?"":dance ? moves[move] : "",cfg?.music&&audible?{value:clockBeat,period}:null);
+    if (!paused) hamam.ping(frames, statusText, isPond(cfg)?"":dance ? moves[move] : "",cfg?.music&&audible?{value:clockBeat,period}:null);
   }, 3000);
   window.addEventListener("resize", () => {
     if (cfg && innerWidth && innerHeight) {
@@ -1078,5 +1090,6 @@ if (window.hamam) {
       tick();
     }
   });
+  window.addEventListener("pagehide",()=>pondScene?.dispose());
   hamam.ready();
 }

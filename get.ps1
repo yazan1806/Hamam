@@ -1,4 +1,4 @@
-# Hamam 2.2.0 for Windows. Run in a child scope to preserve the caller's settings.
+# Hamam 2.3.0 for Windows. Run in a child scope to preserve the caller's settings.
 & {
     $ErrorActionPreference = 'Stop'
     if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitOperatingSystem) {
@@ -6,8 +6,8 @@
     }
     $launcher = Join-Path ([IO.Path]::GetTempPath()) ("Hamam-" + [guid]::NewGuid() + ".ps1")
     try {
-        $url = 'https://github.com/yazan1806/Hamam/releases/download/v2.2.0/Get-Hamam.ps1'
-        $expected = '1493607A9209BE637B081BDE6F6939DB1F260DFC159FD1BE96E642FCB744DA7E'
+        $url = 'https://github.com/yazan1806/Hamam/releases/download/v2.3.0/Get-Hamam.ps1'
+        $expected = '7A974190C2340D76BC35212AF70A49939C86F81C96F04534F1527F407A9E4BF1'
         curl.exe -fsSL $url -o $launcher
         if ($LASTEXITCODE -ne 0) { throw 'Hamam launcher download failed.' }
         if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash -ne $expected) {

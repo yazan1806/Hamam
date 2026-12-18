@@ -130,7 +130,7 @@ module.exports = function start(version, started) {
     });
   }
   function followFolders() {
-    if (!rustyActive || sleep || !settings.icons) return;
+    if (pondActive() || !rustyActive || sleep || !settings.icons) return;
     try {
       const points = environment.rustyPoints(perchDisplays());
       if (points && JSON.stringify(points) !== JSON.stringify(iconPoints)) {
@@ -139,7 +139,9 @@ module.exports = function start(version, started) {
       }
     } catch {} // Retry next poll if Rustyfiles is replacing the layout.
   }
+  function pondActive(){return ["Living pond","Koi"].includes(settings.wallpaper)}
   function readIcons() {
+    if(pondActive())return;
     if (!sleep && settings.icons)
       environment.icons((points, rusty = false) => {
         rustyActive = rusty;
@@ -208,9 +210,9 @@ module.exports = function start(version, started) {
     }
     if (type === "icons") value = localPoints(surface,value);
     if (type === "config") value = {
-      ...settings, forecast, demo, sleep, layout:surface.layout, floor:surface.floor,
+      ...settings, pondId:target===win?"main":surface.id,forecast, demo, sleep, layout:surface.layout, floor:surface.floor,
       music: settings.music && target === win,
-      iconPoints: settings.icons ? localPoints(surface,iconPoints) : [],
+      iconPoints: !pondActive()&&settings.icons ? localPoints(surface,iconPoints) : [],
       save: settings.battery === "Always" ||
         (settings.battery === "On battery" && powerMonitor.isOnBatteryPower())
     };
@@ -225,7 +227,7 @@ module.exports = function start(version, started) {
   function set(k, v) {
     if(k==="weather" && v==="Live" && !settings.location)return chooseLocation();
     settings[k] = v;
-    if (k === "icons" && v) readIcons();
+    if (k === "icons" && v || k==="wallpaper"&&!pondActive()) readIcons();
     if (k === "weather" || k === "light") refresh();
     fs.writeFileSync(file("settings.json"), JSON.stringify(settings));
     config();
@@ -243,6 +245,20 @@ module.exports = function start(version, started) {
     };
   }
   const updates = require("./updater").controller(app,settings,saveSettings,menu,()=>sleep || !!picker,log);
+  let wordWindow;
+  function editWord(){
+    if(wordWindow){wordWindow.focus();return}
+    wordWindow=new BrowserWindow({title:"Pond dance",width:380,height:230,resizable:false,webPreferences:{preload:path.join(__dirname,"pond-name-preload.js"),sandbox:true,contextIsolation:true,nodeIntegration:false}});
+    wordWindow.on("closed",()=>{wordWindow=null});
+    wordWindow.loadFile("pond-name.html",{query:{word:settings.danceWord||"HAMAM"}});
+  }
+  ipcMain.on("pond-name",(e,word)=>{
+    if(e.sender!==wordWindow?.webContents||typeof word!=="string")return;
+    set("danceWord",Array.from(word.trim()).slice(0,8).join("")||"HAMAM");wordWindow.close();
+  });
+  function toggles(label,items){
+    return {label,submenu:Object.entries(items).map(([k,label])=>({label,type:"checkbox",checked:settings[k]!==false,click:()=>set(k,settings[k]===false)}))};
+  }
   let game;
   function playPond(){
     if(game){game.focus();return;}
@@ -251,11 +267,17 @@ module.exports = function start(version, started) {
     game.loadFile("pond-game.html");
   }
   function menu() {
-    const koi=settings.wallpaper==="Koi";
-    tray.setToolTip("Hamam · " + status + " · " + (koi?"Koi":formation || settings.roof));
+    const koi=pondActive(),garden=settings.wallpaper==="Living pond";
+    tray.setToolTip("Hamam · " + status + " · " + (garden?"Living pond":koi?"Classic Koi":formation || settings.roof));
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        options("Wallpaper","wallpaper",["Rooftops","Koi"]),
+        {label:"Wallpaper",submenu:[["Rooftops","Rooftops"],["Classic Koi","Koi"],["Living pond","Living pond"]].map(([label,value])=>({label,type:"radio",checked:settings.wallpaper===value,click:()=>set("wallpaper",value)}))},
+        ...(garden?[toggles("Fish and gestures",{personalities:"Personalities",babies:"Baby koi",schools:"Schools",memory:"Growth and friendship",gestures:"Cursor gestures",labels:"Hover labels",golden:"Golden visitor"}),
+          toggles("Wildlife",{frogs:"Frogs",dragonflies:"Dragonflies",turtles:"Turtles",snails:"Snails",crab:"Crab"}),
+          toggles("Garden",{stones:"Mossy stones",bridge:"Wooden bridge",waterfall:"Waterfall and bamboo",dayCycle:"Local sunlight",seasons:"Seasonal leaves and petals",rain:"Weather ripples",glow:"Night jellyfish and plankton"}),
+          toggles("Choreography",{hearts:"Hearts",spirals:"Spirals",waves:"Waves",letters:"Name",lights:"Flower pulses and water lights"}),
+          {label:"Dance name · "+(settings.danceWord||"HAMAM"),click:editWord}]:[]),
+        ...(koi?[{label:"Performance mode",type:"checkbox",checked:!!settings.eco,click:()=>set("eco",!settings.eco)}]:[]),
         ...(koi?[
           {label:"Feed the fish",click:()=>send("seeds")},
           options("How many fish","fishCount",[6,10,16,24]),
@@ -301,8 +323,8 @@ module.exports = function start(version, started) {
               click:()=>{settings.panorama=true;set("displays",key);mount();}
             })),
         },
-        ...(koi?[]:[{
-          label: "Sky and weather",
+        {
+          visible:!koi||garden,label: "Sky and weather",
           submenu: [
             {label: "Location · "+(settings.location?.label || "Choose city"),click:chooseLocation},
             {
@@ -342,7 +364,7 @@ module.exports = function start(version, started) {
             },
           ],
         },
-        {
+        ...(koi?[]:[{
           label: "Rooftop life",
           submenu: [
             ...[
@@ -518,7 +540,7 @@ module.exports = function start(version, started) {
     const entry=others.get(e.sender);
     if(entry){entry.lastPing=Date.now();return;}
     if (e.sender !== wc) return;
-    if(settings.wallpaper==="Koi")for(const entry of others.values())if(entry.ready)deliver(entry.win,entry.surface,"pondBeat",beat);
+    if(pondActive())for(const entry of others.values())if(entry.ready)deliver(entry.win,entry.surface,"pondBeat",beat);
     if (n > 0 && n !== frames) {
       lastPing = Date.now();
       frames = n;

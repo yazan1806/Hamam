@@ -1,7 +1,7 @@
 {
   "name": "hamam-wallpaper",
   "productName": "Hamam Wallpaper",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "main": "boot.js",
   "scripts": {
     "start": "electron .",
